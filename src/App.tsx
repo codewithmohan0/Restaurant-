@@ -917,6 +917,24 @@ function TablecraftApp() {
               restaurant={restaurant}
               assets={assets}
               menuItems={menuItems}
+              templates={templates}
+              onUseTemplate={(tpl) => {
+                setPosterDraft({
+                  ...createInitialPosterDraft(restaurant),
+                  title: tpl.name,
+                  format: tpl.format,
+                  templateId: tpl.templateId,
+                  layoutStyle: tpl.style,
+                  headline: tpl.defaultHeadline,
+                  subheadline: tpl.defaultSubheadline,
+                  offerText: tpl.defaultOffer,
+                  ctaText: tpl.defaultCta,
+                  imageUrl: tpl.defaultImage,
+                  primaryColor: tpl.primaryColor,
+                  accentColor: tpl.accentColor,
+                });
+                setActiveTab('posters');
+              }}
               onAddAsset={(a) => {
                 setAssets((prev) => [a, ...prev]);
                 addLog('Asset Uploaded', `Added "${a.name}" to /${a.folder}/.`);
