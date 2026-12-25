@@ -168,6 +168,20 @@ function TablecraftApp() {
     firebaseUser && firebaseUser.email === ADMIN_EMAIL && firebaseUser.emailVerified
   );
 
+  useEffect(() => {
+    const original=window.fetch.bind(window);
+    window.fetch=async (input,init) => {
+      const req=new Request(input,init);
+      const u=new URL(req.url);
+      if(u.origin===window.location.origin && u.pathname.startsWith('/api/ai/')) {
+        const token=await auth.currentUser?.getIdToken();
+        if(token){ const headers=new Headers(req.headers); headers.set('Authorization','Bearer '+token); return original(new Request(req,{headers})); }
+      }
+      return original(req);
+    };
+    return () => { window.fetch=original; };
+  }, []);
+
   // Sync Tailwind v4 dark mode class
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
