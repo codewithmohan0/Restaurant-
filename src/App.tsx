@@ -135,6 +135,7 @@ function TablecraftApp() {
   });
   const [language, setLanguage] = useState<AppLanguage>('en');
   const [authReady, setAuthReady] = useState(false);
+  const [workspaceLoading, setWorkspaceLoading] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
@@ -186,12 +187,19 @@ function TablecraftApp() {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
+      setAuthReady(true);
       if (user) {
         setIsDemoMode(false);
-        await hydrateUserWorkspace(user, pendingExtras);
-        setPendingExtras(undefined);
+        setWorkspaceLoading(true);
+        try {
+          await hydrateUserWorkspace(user, pendingExtras);
+          setPendingExtras(undefined);
+        } finally {
+          setWorkspaceLoading(false);
+        }
+      } else {
+        setWorkspaceLoading(false);
       }
-      setAuthReady(true);
     });
     return unsub;
   }, []);
@@ -606,11 +614,28 @@ function TablecraftApp() {
     setActiveTab('overview');
   }
 
-  // Wait for auth check briefly
-  if (!authReady) {
+  // Keep the interface responsive while Firebase resolves the signed-in workspace.
+  if (!authReady || (firebaseUser && workspaceLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8F9FB] dark:bg-[#0B0E14] text-sm text-slate-500">
-        Loading workspace...
+      <div className="min-h-screen flex bg-[#F8F9FB] dark:bg-[#0B0E14] animate-pulse" aria-label="Loading workspace" role="status">
+        <aside className="hidden lg:flex w-64 shrink-0 flex-col gap-5 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F131C] p-5">
+          <div className="h-8 w-36 rounded-lg bg-slate-200 dark:bg-slate-800" />
+          <div className="mt-5 space-y-3">
+            {Array.from({ length: 9 }).map((_, i) => <div key={i} className="h-9 rounded-lg bg-slate-100 dark:bg-slate-800/70" />)}
+          </div>
+        </aside>
+        <main className="min-w-0 flex-1 p-5 sm:p-8">
+          <div className="h-4 w-28 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="mt-4 h-9 w-64 max-w-full rounded-lg bg-slate-200 dark:bg-slate-800" />
+          <div className="mt-8 grid grid-cols-2 xl:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />)}
+          </div>
+          <div className="mt-6 grid lg:grid-cols-3 gap-4">
+            <div className="lg:col-span-2 h-72 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+            <div className="h-72 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+          </div>
+          <p className="mt-6 text-xs text-slate-400 not-italic animate-none">Preparing your workspace…</p>
+        </main>
       </div>
     );
   }
