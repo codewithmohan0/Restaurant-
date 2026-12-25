@@ -218,7 +218,7 @@ export function LibraryView({
                 <div key={asset.assetId} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121620] overflow-hidden">
                   <div className="aspect-[4/3] bg-slate-100 dark:bg-[#0B0E14] overflow-hidden">
                     {asset.mimeType.startsWith('image/') && asset.previewUrl ? (
-                      <img src={asset.previewUrl} alt={asset.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                      <img src={asset.previewUrl} alt={asset.name} referrerPolicy="no-referrer" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-xs text-slate-500 font-mono">
                         {asset.mimeType}
@@ -341,7 +341,7 @@ export function LibraryView({
             {templates.filter((t) => t.active).map((tpl) => (
               <article key={tpl.templateId} className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121620]">
                 <div className="aspect-[4/5] bg-slate-100 dark:bg-[#0B0E14] overflow-hidden relative">
-                  <img src={tpl.defaultImage} alt={tpl.name} className="w-full h-full object-cover" />
+                  <img src={tpl.defaultImage} alt={tpl.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-amber-300">{tpl.category}</p>
