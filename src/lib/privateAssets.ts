@@ -1,5 +1,6 @@
 import { getStorage, ref, uploadBytes, getBlob, deleteObject } from 'firebase/storage';
 import { getApps } from 'firebase/app';
+import './firebase';
 import type { AssetRecord, LibraryFolder } from '../types/platform';
 const storage = getStorage(getApps()[0]);
 const allowed = ['image/jpeg','image/png','image/webp','image/gif','application/pdf','video/mp4'];
