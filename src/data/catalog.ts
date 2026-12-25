@@ -392,6 +392,70 @@ export const INITIAL_TEMPLATES: TemplateItem[] = [
     primaryColor: '#0F172A',
     accentColor: '#D97706',
   },
+  {
+    templateId: 'tpl-21',
+    name: 'Kathmandu Street Food Night',
+    category: 'Food Promotion',
+    format: 'ig_story',
+    style: 'bold-bottom',
+    isPremium: false,
+    active: true,
+    defaultImage: IMAGES.chickenMomo,
+    defaultHeadline: 'Street Food, Shibuya Nights',
+    defaultSubheadline: 'Hand-folded momo, bold achar and a table waiting for you.',
+    defaultOffer: 'Made Fresh Daily',
+    defaultCta: 'Drop In Tonight',
+    primaryColor: '#171717',
+    accentColor: '#F97316',
+  },
+  {
+    templateId: 'tpl-22',
+    name: 'Tokyo Lunch Thali Set',
+    category: 'Lunch Specials',
+    format: 'ig_portrait',
+    style: 'editorial-split',
+    isPremium: false,
+    active: true,
+    defaultImage: IMAGES.nepaliThali,
+    defaultHeadline: 'A Proper Lunch Break',
+    defaultSubheadline: 'A colorful thali with rice, seasonal sides and slow-cooked curry.',
+    defaultOffer: 'Weekday Lunch',
+    defaultCta: 'See Lunch Menu',
+    primaryColor: '#17251F',
+    accentColor: '#D97706',
+  },
+  {
+    templateId: 'tpl-23',
+    name: 'Biryani Weekend Table',
+    category: 'Weekend Offers',
+    format: 'ig_square',
+    style: 'full-bleed',
+    isPremium: false,
+    active: true,
+    defaultImage: IMAGES.chickenBiryani,
+    defaultHeadline: 'Make It a Biryani Weekend',
+    defaultSubheadline: 'Fragrant basmati, whole spices and slow-cooked flavor.',
+    defaultOffer: 'Saturday & Sunday',
+    defaultCta: 'Reserve a Table',
+    primaryColor: '#1C1917',
+    accentColor: '#F59E0B',
+  },
+  {
+    templateId: 'tpl-24',
+    name: 'Afternoon Chai Pause',
+    category: 'Seasonal Promotions',
+    format: 'ig_story',
+    style: 'framed-card',
+    isPremium: false,
+    active: true,
+    defaultImage: IMAGES.masalaChai,
+    defaultHeadline: 'Take a Chai Break',
+    defaultSubheadline: 'Fresh ginger, crushed cardamom and a little pause in your day.',
+    defaultOffer: 'Afternoon Special',
+    defaultCta: 'Visit Our Café',
+    primaryColor: '#292019',
+    accentColor: '#D97706',
+  },
 ];
 
 export const DEMO_RESTAURANT: RestaurantProfile = {
@@ -478,6 +542,27 @@ export const DEMO_MENU_ITEMS: MenuItem[] = [
   },
 ];
 
+function posterArtwork(title: string, subtitle: string, cta: string, background: string, accent: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${background}"/><stop offset="1" stop-color="#090909"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="${accent}" stop-opacity=".42"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#shade)"/>
+    <circle cx="840" cy="380" r="410" fill="url(#glow)"/>
+    <circle cx="540" cy="610" r="260" fill="none" stroke="${accent}" stroke-opacity=".45" stroke-width="3"/>
+    <circle cx="540" cy="610" r="220" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+    <path d="M0 950 Q260 830 540 960 T1080 920 V1350 H0Z" fill="#000" fill-opacity=".35"/>
+    <text x="86" y="130" fill="${accent}" font-family="Arial,sans-serif" font-size="28" letter-spacing="10">TABLECRAFT  /  RESTAURANT EDITION</text>
+    <text x="86" y="790" fill="#fff" font-family="Georgia,serif" font-size="86" font-weight="bold">${title}</text>
+    <text x="90" y="870" fill="#f4eee5" font-family="Arial,sans-serif" font-size="34">${subtitle}</text>
+    <rect x="86" y="1010" width="430" height="92" rx="46" fill="${accent}"/>
+    <text x="301" y="1068" text-anchor="middle" fill="#17120f" font-family="Arial,sans-serif" font-size="27" font-weight="bold" letter-spacing="2">${cta}</text>
+    <text x="86" y="1250" fill="#fff" fill-opacity=".68" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">YOUR BRAND  •  YOUR STORY  •  YOUR TABLE</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 export const DEMO_ASSETS: AssetRecord[] = [
   {
     assetId: 'asset-1',
@@ -550,6 +635,55 @@ export const DEMO_ASSETS: AssetRecord[] = [
     previewUrl: IMAGES.heroDining,
     tags: 'hero, dinner, lantern, table',
     createdAtIso: '2026-12-22T18:00:00Z',
+  },
+
+  {
+    assetId: 'asset-poster-01',
+    restaurantId: 'rest-1001',
+    ownerId: 'demo-user',
+    name: 'Momo Night — Poster Starter.svg',
+    folder: 'generated-posters',
+    mimeType: 'image/svg+xml',
+    sizeBytes: 12800,
+    previewUrl: posterArtwork('MOMO NIGHT', 'Hand-folded. Steamed fresh.', 'DROP IN TONIGHT', '#171717', '#F97316'),
+    tags: 'poster, momo, dinner, social, starter',
+    createdAtIso: '2026-12-25T10:00:00Z',
+  },
+  {
+    assetId: 'asset-poster-02',
+    restaurantId: 'rest-1001',
+    ownerId: 'demo-user',
+    name: 'Biryani Weekend — Poster Starter.svg',
+    folder: 'generated-posters',
+    mimeType: 'image/svg+xml',
+    sizeBytes: 13200,
+    previewUrl: posterArtwork('BIRYANI WEEKEND', 'Slow-cooked. Full of spice.', 'RESERVE YOUR TABLE', '#25130F', '#F59E0B'),
+    tags: 'poster, biryani, weekend, social, starter',
+    createdAtIso: '2026-12-25T10:05:00Z',
+  },
+  {
+    assetId: 'asset-poster-03',
+    restaurantId: 'rest-1001',
+    ownerId: 'demo-user',
+    name: 'Lunch Thali — Poster Starter.svg',
+    folder: 'generated-posters',
+    mimeType: 'image/svg+xml',
+    sizeBytes: 12400,
+    previewUrl: posterArtwork('LUNCH THALI', 'A colorful pause in your day.', 'WEEKDAY LUNCH', '#14251F', '#D6A34A'),
+    tags: 'poster, thali, lunch, social, starter',
+    createdAtIso: '2026-12-25T10:10:00Z',
+  },
+  {
+    assetId: 'asset-poster-04',
+    restaurantId: 'rest-1001',
+    ownerId: 'demo-user',
+    name: 'Chai Break — Poster Starter.svg',
+    folder: 'generated-posters',
+    mimeType: 'image/svg+xml',
+    sizeBytes: 11900,
+    previewUrl: posterArtwork('CHAI BREAK', 'Ginger, cardamom & comfort.', 'VISIT OUR CAFÉ', '#2A1C16', '#E8A04A'),
+    tags: 'poster, chai, cafe, story, starter',
+    createdAtIso: '2026-12-25T10:15:00Z',
   },
 ];
 
