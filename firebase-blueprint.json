@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user account and restaurant membership metadata (PII isolated to owner/admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ja", "ne", "hi"] },
+        "activeRestaurantId": { "type": "string", "maxLength": 128 },
+        "plan": { "type": "string", "enum": ["free", "starter", "professional", "agency"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "preferredLanguage", "plan", "status", "createdAt", "updatedAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Tenant root document holding permanent restaurantId, profile, branding, and marketing preferences.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "cuisineType": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "website": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "string", "maxLength": 240 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "targetCustomers": { "type": "string", "maxLength": 300 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ja", "ne", "hi"] },
+        "instagramHandle": { "type": "string", "maxLength": 120 },
+        "facebookPage": { "type": "string", "maxLength": 160 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "secondaryColor": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "fontStyle": { "type": "string", "enum": ["modern", "editorial", "bold", "minimal"] },
+        "brandPersonality": { "type": "string", "enum": ["premium", "casual", "family", "contemporary"] },
+        "designPreference": { "type": "string", "enum": ["modern", "traditional", "fusion"] },
+        "postingFrequency": { "type": "string", "maxLength": 60 },
+        "approvalMode": { "type": "string", "enum": ["manual", "campaign", "preauthorized"] },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "onboardingCompleted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "ownerId", "name", "cuisineType", "country", "city", "preferredLanguage", "onboardingCompleted", "status", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Actual menu items and verified prices used by the AI brand memory.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isSignature": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "restaurantId", "ownerId", "name", "price", "currency", "createdAt"]
+    },
+    "AssetRecord": {
+      "title": "AssetRecord",
+      "description": "Metadata for files stored in a restaurant's private digital library.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "folder": { "type": "string", "enum": ["logos", "food-images", "menu", "interior", "exterior", "staff", "brand-assets", "generated-posters", "videos", "documents", "campaigns", "approved-content"] },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "previewUrl": { "type": "string", "maxLength": 600 },
+        "tags": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetId", "restaurantId", "ownerId", "name", "folder", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "Design": {
+      "title": "Design",
+      "description": "Saved poster designs, captions, and approval/publishing workflow items.",
+      "type": "object",
+      "properties": {
+        "designId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "format": { "type": "string", "enum": ["ig_square", "ig_portrait", "ig_story", "fb_post", "fb_cover", "a4_flyer", "digital_ad"] },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "headline": { "type": "string", "maxLength": 180 },
+        "subheadline": { "type": "string", "maxLength": 260 },
+        "offerText": { "type": "string", "maxLength": 120 },
+        "ctaText": { "type": "string", "maxLength": 80 },
+        "caption": { "type": "string", "maxLength": 2200 },
+        "hashtags": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["en", "ja", "ne", "hi"] },
+        "status": { "type": "string", "enum": ["draft", "waiting_approval", "approved", "scheduled", "published", "failed", "rejected"] },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "both"] },
+        "scheduledAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["designId", "restaurantId", "ownerId", "title", "format", "status", "platform", "language", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Promotional campaign container tied to a specific restaurantId.",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "type": { "type": "string", "maxLength": 80 },
+        "objective": { "type": "string", "maxLength": 400 },
+        "language": { "type": "string", "enum": ["en", "ja", "ne", "hi"] },
+        "status": { "type": "string", "enum": ["draft", "waiting_approval", "approved", "active", "completed"] },
+        "postCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["campaignId", "restaurantId", "ownerId", "name", "type", "language", "status", "postCount", "createdAt", "updatedAt"]
+    },
+    "CalendarItem": {
+      "title": "CalendarItem",
+      "description": "Monthly social media planner item isolated per restaurant.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 30 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "pillar": { "type": "string", "maxLength": 80 },
+        "platform": { "type": "string", "enum": ["instagram", "facebook", "both"] },
+        "captionDraft": { "type": "string", "maxLength": 1600 },
+        "occasion": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "waiting_approval", "approved", "scheduled", "published", "failed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "restaurantId", "ownerId", "date", "title", "platform", "status", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable approval, generation, and publishing audit trail per restaurant.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "maxLength": 128 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "restaurantId", "ownerId", "actorUid", "action", "detail", "createdAt"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Platform-wide marketing poster template catalog managed by admins.",
+      "type": "object",
+      "properties": {
+        "templateId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "format": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
+        "isPremium": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["templateId", "name", "category", "format", "style", "isPremium", "active", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Public contact form lead capture submissions readable only by admins.",
+      "type": "object",
+      "properties": {
+        "inquiryId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "restaurantName": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inquiryId", "name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account records isolated to owner and platform admin."
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Permanent multi-tenant restaurant root records."
+    },
+    "/restaurants/{restaurantId}/menus/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant-specific verified menu items and prices."
+    },
+    "/restaurants/{restaurantId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetRecord" },
+      "description": "Private restaurant library file metadata."
+    },
+    "/restaurants/{restaurantId}/designs/{designId}": {
+      "schema": { "$ref": "#/entities/Design" },
+      "description": "Generated posters, captions, and approval workflow items."
+    },
+    "/restaurants/{restaurantId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Promotional campaigns owned by the restaurant."
+    },
+    "/restaurants/{restaurantId}/calendar/{entryId}": {
+      "schema": { "$ref": "#/entities/CalendarItem" },
+      "description": "Monthly content calendar entries."
+    },
+    "/restaurants/{restaurantId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable approval and publishing activity log."
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/Template" },
+      "description": "Global design template metadata managed by admins."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Public contact inquiries, writable with schema checks and readable only by admins."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Tablecraft — AI Restaurant Marketing & Automation Platform",
+  "description": "AI-powered marketing studio, poster generator, template library, monthly content calendar, and social media automation built for Nepali, Indian, and global restaurants in Japan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
