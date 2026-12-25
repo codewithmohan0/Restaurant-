@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Folder, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { LIBRARY_FOLDERS } from '../../data/catalog';
-import { AssetRecord, LibraryFolder, MenuItem, RestaurantProfile } from '../../types/platform';
+import { AssetRecord, LibraryFolder, MenuItem, RestaurantProfile, TemplateItem } from '../../types/platform';
 
 interface LibraryViewProps {
   restaurant: RestaurantProfile;
   assets: AssetRecord[];
   menuItems: MenuItem[];
+  templates: TemplateItem[];
+  onUseTemplate: (template: TemplateItem) => void;
   onAddAsset: (asset: AssetRecord) => void;
   onDeleteAsset: (assetId: string) => void;
   onRenameAsset: (assetId: string, newName: string) => void;
@@ -18,13 +20,15 @@ export function LibraryView({
   restaurant,
   assets,
   menuItems,
+  templates,
+  onUseTemplate,
   onAddAsset,
   onDeleteAsset,
   onRenameAsset,
   onAddMenuItem,
   onDeleteMenuItem,
 }: LibraryViewProps) {
-  const [section, setSection] = useState<'files' | 'menu'>('files');
+  const [section, setSection] = useState<'files' | 'menu' | 'templates'>('files');
   const [folder, setFolder] = useState<LibraryFolder | 'all'>('all');
   const [search, setSearch] = useState('');
   const [uploadError, setUploadError] = useState('');
@@ -125,6 +129,14 @@ export function LibraryView({
             }`}
           >
             Verified Menu ({menuItems.length})
+          </button>
+          <button
+            onClick={() => setSection('templates')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md ${
+              section === 'templates' ? 'bg-white dark:bg-slate-900 shadow-sm text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Templates ({templates.length})
           </button>
         </div>
       </div>
@@ -236,7 +248,7 @@ export function LibraryView({
             </div>
           )}
         </>
-      ) : (
+      ) : section === 'menu' ? (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           <form onSubmit={handleMenuSubmit} className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121620] p-5 space-y-3">
             <h2 className="font-display text-sm font-semibold">Add verified menu item</h2>
@@ -316,6 +328,40 @@ export function LibraryView({
             </table>
           </div>
         </div>
+      ) : (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="font-display text-lg font-bold">Ready-to-use restaurant templates</h2>
+              <p className="text-xs text-slate-500 mt-1">Pick a layout, then personalize it with your own photos, menu and brand colors.</p>
+            </div>
+            <span className="text-xs text-slate-500">{templates.filter((t) => t.active).length} active designs</span>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {templates.filter((t) => t.active).map((tpl) => (
+              <article key={tpl.templateId} className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121620]">
+                <div className="aspect-[4/5] bg-slate-100 dark:bg-[#0B0E14] overflow-hidden relative">
+                  <img src={tpl.defaultImage} alt={tpl.name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-amber-300">{tpl.category}</p>
+                    <p className="font-display text-xl font-bold leading-tight mt-1">{tpl.defaultHeadline}</p>
+                    <p className="text-xs text-white/80 mt-1 line-clamp-2">{tpl.defaultSubheadline}</p>
+                    {tpl.defaultOffer ? <p className="text-sm font-bold text-amber-300 mt-2">{tpl.defaultOffer}</p> : null}
+                  </div>
+                  {tpl.isPremium ? <span className="absolute top-3 right-3 rounded-full bg-amber-400 text-slate-950 px-2.5 py-1 text-[10px] font-bold">PREMIUM</span> : null}
+                </div>
+                <div className="p-3.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold truncate">{tpl.name}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{tpl.format.replace('_', ' ')}</p>
+                  </div>
+                  <button onClick={() => onUseTemplate(tpl)} className="shrink-0 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-3 py-2 text-[11px] font-semibold hover:opacity-85">Use</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );
