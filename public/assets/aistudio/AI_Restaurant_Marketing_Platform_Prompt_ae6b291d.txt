@@ -1,0 +1,690 @@
+PROJECT NAME: AI RESTAURANT MARKETING & AUTOMATION PLATFORM
+
+1.  PROJECT OVERVIEW
+
+Build a modern, professional, premium, AI-powered SaaS web application
+specifically designed for restaurant and café businesses.
+
+The initial target market is Nepali and Indian restaurants and cafés
+operating in Japan. The platform should be designed so that it can later
+expand to Japanese, Korean, Chinese and other restaurant businesses
+worldwide.
+
+The main purpose is to make restaurant marketing simple, automated and
+affordable.
+
+Restaurant owners should not need professional graphic designers,
+marketing agencies or social media managers to promote their businesses.
+
+They should simply register, upload their restaurant information, menu,
+logo, photographs and branding materials. The AI should understand their
+restaurant’s identity and automatically generate professional marketing
+materials.
+
+The platform should allow restaurant owners to: - Generate promotional
+posters. - Generate food advertisements. - Create Instagram posts and
+stories. - Create Facebook posts. - Generate captions and hashtags. -
+Create promotional campaigns. - Generate monthly social media
+calendars. - Create festival and seasonal promotions. - Generate
+restaurant announcements. - Schedule social media posts. - Approve or
+reject AI-generated content. - Automatically publish approved content to
+connected social media accounts. - Manage all marketing activities from
+one dashboard.
+
+The entire platform should feel like a professional marketing agency
+combined with an AI design studio.
+
+2.  WEBSITE DESIGN AND BRAND EXPERIENCE
+
+Create a premium SaaS design.
+
+Design inspiration: - Modern AI SaaS dashboards. - Canva-style creative
+workspace. - Professional marketing agency websites. - Clean
+Apple-inspired interface. - Modern CRM dashboards.
+
+Design requirements: - Premium and minimal UI. - Modern typography. -
+Smooth transitions and animations. - Rounded cards and buttons. - Clean
+spacing. - Professional dashboard layouts. - Attractive gradients used
+carefully. - Responsive design. - Desktop, tablet and mobile
+compatibility. - Sidebar navigation. - Light and dark mode. - Consistent
+design system.
+
+The website should not look like a basic AI chatbot or generic template
+website. It should look like a real commercial SaaS product ready for
+paying restaurant customers.
+
+3.  PUBLIC WEBSITE
+
+Create a professional public-facing website.
+
+Homepage sections: 1. Professional hero section. 2. Clear headline
+explaining AI restaurant marketing. 3. Short description of the
+platform. 4. Get Started button. 5. Watch Demo button. 6. Product
+dashboard preview. 7. AI poster generation showcase. 8. Marketing
+automation explanation. 9. Features section. 10. How it works section.
+11. Restaurant-specific use cases. 12. Pricing plans. 13. Testimonials
+section (use clearly identified demo content until real testimonials
+exist). 14. FAQ section. 15. Contact section. 16. Footer with legal
+links.
+
+Suggested headline: “Your Restaurant’s AI Marketing Team. Always Ready.”
+
+Subheadline: “Create stunning food promotions, generate social media
+content and automate your restaurant marketing — all from one
+intelligent platform.”
+
+CTA: - Start Free - Explore Features
+
+4.  USER REGISTRATION AND LOGIN SYSTEM
+
+Create a complete authentication system.
+
+Registration fields: - Full name. - Email address. - Password. - Phone
+number. - Country. - Restaurant name. - Restaurant type. - Preferred
+language.
+
+Allow: - Email and password registration. - Google sign-in. - Email
+verification. - Password recovery. - Secure logout.
+
+Login page: - Email. - Password. - Remember me. - Forgot password. -
+Google login. - Create new account.
+
+Authentication requirements: Use Firebase Authentication or another
+secure authentication provider.
+
+Implement: - Secure session management. - Protected dashboard routes. -
+Role-based access. - Account verification. - Password reset. - Session
+expiration. - Secure authentication callbacks.
+
+Never store plain-text passwords. Never expose private API keys or OAuth
+client secrets in frontend code.
+
+5.  RESTAURANT ONBOARDING SYSTEM
+
+After registration, show a guided onboarding process.
+
+Restaurant profile: - Restaurant name. - Restaurant category. -
+Country. - City. - Full address. - Phone number. - Email. - Website. -
+Opening hours. - Google Maps location. - Restaurant description. -
+Cuisine type. - Target customers. - Preferred marketing language. -
+Social media links.
+
+Restaurant branding uploads: - Restaurant logo. - Brand photographs. -
+Food photographs. - Interior photographs. - Exterior photographs. -
+Staff photographs. - Brand colours. - Brand fonts. - Existing
+promotional materials.
+
+Restaurant marketing preferences: - Premium or casual brand
+personality. - Traditional or modern design. - Target audience. -
+Preferred promotional style. - Preferred content language. - Posting
+frequency. - Marketing objectives.
+
+Save everything to the restaurant’s individual profile. The AI should
+use this information for future content generation.
+
+6.  RESTAURANT PERSONAL LIBRARY AND STORAGE
+
+Every restaurant must have its own private digital library.
+
+Storage categories: 1. Restaurant Logos. 2. Food Images. 3. Menu Images.
+4. Restaurant Interior. 5. Restaurant Exterior. 6. Staff Images. 7.
+Brand Assets. 8. Previous Posters. 9. Marketing Videos. 10. Uploaded
+Documents. 11. Generated Content. 12. Approved Campaigns.
+
+Use Firebase Storage or Google Cloud Storage and a secure database such
+as Firestore.
+
+Suggested storage structure:
+
+/restaurants/{restaurantId}/ /branding/ /logos/ /food-images/ /menu/
+/interior/ /exterior/ /staff/ /videos/ /documents/ /generated-posters/
+/campaigns/ /approved-content/
+
+Storage features: - Upload multiple images. - Drag-and-drop upload. -
+Image preview. - Delete files. - Rename files. - Organize folders. -
+Search assets. - Upload progress. - File size validation. - File type
+validation. - Secure access permissions.
+
+Never allow one restaurant to access another restaurant’s private files.
+Use database security rules and server-side authorization.
+
+7.  RESTAURANT-SPECIFIC AI MEMORY AND BRAND KNOWLEDGE
+
+The AI must understand each restaurant separately.
+
+For every restaurant, save: - Restaurant identity. - Cuisine. - Menu
+items. - Prices. - Food descriptions. - Brand colours. - Logo. - Brand
+style. - Customer demographics. - Promotional preferences. - Marketing
+history. - Previously generated content. - Approved and rejected
+designs. - Special offers. - Seasonal campaigns.
+
+When generating a poster, caption or campaign, the AI must automatically
+use the restaurant’s saved information.
+
+Example request: “Create a winter special promotion for our chicken
+momo.”
+
+The AI should automatically understand: - The restaurant’s logo. - Its
+brand colours. - Its uploaded chicken momo photograph. - Its preferred
+design style. - Its location and language. - Its promotional identity.
+
+The owner should not need to upload the same information repeatedly.
+
+Keep each restaurant’s AI context isolated.
+
+8.  AI MARKETING STUDIO
+
+Create a complete AI creative workspace. This is the main feature of the
+platform.
+
+A. AI Poster Generator
+
+Restaurant owners can generate professional posters by typing simple
+instructions.
+
+Example: “Create an attractive poster for our 20% discount on chicken
+biryani.”
+
+The AI should: 1. Understand the request. 2. Identify the restaurant. 3.
+Find relevant food photographs. 4. Apply restaurant branding. 5. Select
+a suitable design. 6. Generate the poster. 7. Provide editable text and
+layout where possible. 8. Allow regeneration and variations. 9. Allow
+downloading.
+
+Poster formats: - Instagram square: 1080 × 1080. - Instagram portrait:
+1080 × 1350. - Instagram story: 1080 × 1920. - Facebook post. - Facebook
+cover. - A4 promotional flyer. - Restaurant digital advertisement.
+
+Preserve uploaded food photographs and restaurant logos accurately. Do
+not generate fake restaurant logos or change the appearance of actual
+menu items without permission.
+
+B. AI Caption Generator
+
+Generate: - Instagram captions. - Facebook captions. - Promotional
+descriptions. - Short announcements. - Engaging marketing copy. -
+Call-to-action messages. - Hashtags.
+
+C. AI Food Advertisement Generator
+
+Generate professional food advertisements using restaurant photographs.
+
+D. AI Campaign Generator
+
+Generate campaigns for: - New menu launches. - Special discounts. -
+Lunch promotions. - Dinner promotions. - Weekend offers. - Happy
+hours. - Customer loyalty. - Seasonal offers. - Restaurant
+anniversaries. - Grand openings.
+
+E. AI Content Idea Generator
+
+Provide creative marketing ideas based on restaurant type, season,
+location and audience.
+
+F. AI Story Generator
+
+Create Instagram and Facebook story designs.
+
+G. AI Menu Promotion Generator
+
+Generate attractive promotional materials using existing menu items and
+prices. Never invent menu prices or discount details.
+
+9.  PROFESSIONAL TEMPLATE LIBRARY
+
+Create a large template library organized into these categories: 1. Food
+Promotion. 2. Special Discounts. 3. New Menu Launch. 4. Restaurant
+Opening. 5. Festival Promotions. 6. Seasonal Promotions. 7. Lunch
+Specials. 8. Dinner Specials. 9. Weekend Offers. 10. Combo Offers. 11.
+Happy Hours. 12. Food Photography Ads. 13. Customer Reviews. 14.
+Restaurant Announcements. 15. Event Promotions. 16. Catering Services.
+17. Takeaway Promotions. 18. Delivery Promotions. 19. Hiring Posters.
+20. Holiday Greetings.
+
+Every template should have: - Preview. - Template name. - Category. -
+Format. - Design style. - Select template button. - Customize button. -
+Use with AI button.
+
+Allow users to: - Change text. - Replace photographs. - Change
+background. - Change colours. - Add logo. - Add food images. - Edit
+prices. - Change typography. - Adjust layout. - Resize designs. - Save
+designs. - Duplicate designs. - Download designs.
+
+Create premium templates that look professionally designed rather than
+generic AI-generated layouts. The AI should recommend templates based on
+the restaurant’s cuisine and campaign.
+
+10. MONTHLY SOCIAL MEDIA CONTENT CALENDAR
+
+Create an intelligent monthly content planner.
+
+The AI should generate a complete monthly marketing plan for each
+restaurant.
+
+Example monthly plan: - Week 1: Restaurant introduction. - Week 1:
+Signature food promotion. - Week 2: Special menu promotion. - Week 2:
+Customer engagement post. - Week 3: Discount campaign. - Week 3: Food
+photography promotion. - Week 4: Weekend offer. - Week 4: Customer
+review or restaurant story.
+
+The system should automatically consider: - Restaurant type. -
+Cuisine. - Location. - Japanese holidays. - Nepali festivals. - Indian
+festivals. - Seasonal events. - Customer preferences. - Restaurant
+promotions.
+
+Calendar features: - Monthly view. - Weekly view. - Daily view. -
+Scheduled posts. - Draft posts. - Approved posts. - Published posts. -
+Failed posts.
+
+Allow owners to edit the calendar and regenerate individual content
+ideas.
+
+Do not assume every festival is relevant to every restaurant. Recommend
+campaigns based on the restaurant’s preferences.
+
+11. SOCIAL MEDIA ACCOUNT CONNECTIONS
+
+Create a social media integration section.
+
+Allow restaurant owners to connect: - Instagram Business accounts. -
+Facebook Pages. - Other supported social platforms as integrations
+become available.
+
+Use official OAuth authentication and platform APIs.
+
+Account connection workflow: 1. Restaurant owner selects Connect
+Instagram or Connect Facebook. 2. Redirect to the official platform
+authorization page. 3. Owner grants required permissions. 4. Receive
+authorization callback. 5. Exchange authorization code securely on the
+backend. 6. Store access tokens securely. 7. Retrieve connected account
+information. 8. Display connection status.
+
+Social account dashboard: - Platform name. - Account name. - Profile
+image. - Connection status. - Connected date. - Reconnect option. -
+Disconnect option.
+
+Use Meta’s official APIs and comply with current permissions and
+publishing requirements. Instagram publishing generally requires an
+eligible professional account and appropriate Meta account
+configuration.
+
+Never expose access tokens or OAuth client secrets to the browser.
+
+12. CONTENT APPROVAL AND PUBLISHING WORKFLOW
+
+Create a professional content approval system.
+
+Every AI-generated post should have one of these statuses: - Draft. -
+Waiting for Approval. - Approved. - Scheduled. - Published. - Failed. -
+Rejected.
+
+Workflow: 1. AI generates content. 2. Restaurant owner previews the
+design. 3. Owner edits the content. 4. Owner approves or rejects it. 5.
+Approved content can be scheduled. 6. Backend publishing service
+publishes at the scheduled time. 7. Publishing status is saved. 8. Show
+success or failure notifications.
+
+Never publish content automatically without the restaurant owner’s
+explicit permission and configured publishing preferences.
+
+Allow owners to choose between: - Manual approval for every post. -
+Approval of an entire campaign. - Pre-authorized publishing within
+defined campaign rules.
+
+Keep an activity log of all approvals and publishing actions.
+
+13. MAIN RESTAURANT OWNER DASHBOARD
+
+Create a premium dashboard.
+
+Sidebar navigation: 1. Overview. 2. AI Marketing Studio. 3. Poster
+Generator. 4. Templates. 5. My Library. 6. Content Calendar. 7.
+Campaigns. 8. Social Accounts. 9. Scheduled Posts. 10. Published Posts.
+11. Analytics. 12. Restaurant Profile. 13. Settings. 14. Billing &
+Subscription. 15. Help & Support.
+
+Dashboard overview should display: - Welcome message. - Restaurant
+name. - Restaurant logo. - Total generated posters. - Total published
+posts. - Scheduled posts. - Pending approvals. - Active campaigns. -
+Social account connections. - Monthly usage. - Recent activity.
+
+Quick action buttons: - Create Poster. - Generate Caption. - Create
+Campaign. - Generate Monthly Calendar. - Upload Images. - Connect Social
+Media.
+
+14. AI CHAT ASSISTANT
+
+Create an AI marketing assistant inside the dashboard.
+
+It should understand natural-language instructions.
+
+Example requests: - “Make a poster for our new chicken thali.” - “Create
+a Japanese-language Instagram caption.” - “Give me 10 promotional ideas
+for this month.” - “Make a New Year campaign.” - “Create a weekend
+discount poster using our restaurant logo.” - “Generate a monthly social
+media calendar.”
+
+The AI should understand the restaurant’s saved information.
+
+Allow users to communicate in: - English. - Japanese. - Nepali. - Hindi.
+
+Make the interface multilingual and allow restaurant owners to change
+their preferred language. The AI should generate content in the language
+requested by the restaurant owner.
+
+15. ADMINISTRATOR PANEL
+
+Create a separate super-admin dashboard. Only authorized administrators
+can access it.
+
+User management: - View registered users. - Search users. - View
+restaurant profiles. - Suspend accounts. - Activate accounts. - Manage
+subscriptions.
+
+Restaurant management: - View registered restaurants. - View restaurant
+categories. - Monitor activity. - Manage account status.
+
+Template management: - Add templates. - Edit templates. - Delete
+templates. - Organize template categories. - Mark premium templates. -
+Publish new templates.
+
+Platform management: - Manage subscription plans. - Monitor AI usage. -
+Monitor storage usage. - View API usage. - Monitor publishing errors. -
+Manage platform announcements.
+
+Analytics: - Total registered restaurants. - Active restaurants. - New
+registrations. - Total AI generations. - Total published posts. -
+Subscription revenue. - Platform usage.
+
+Admin access must be protected by server-side role verification, not
+merely hidden frontend routes.
+
+16. SUBSCRIPTION AND PAYMENT SYSTEM
+
+Build a subscription-ready architecture.
+
+Suggested plans:
+
+Free Plan: - Limited AI generations. - Limited templates. - Basic
+restaurant library. - Manual downloads.
+
+Starter Plan: - More AI generations. - Premium templates. - Monthly
+content planning. - Basic social integrations.
+
+Professional Plan: - Higher AI generation limits. - Advanced
+templates. - Social scheduling. - Multiple connected accounts. -
+Campaign management. - Advanced analytics.
+
+Agency Plan: - Multiple restaurant accounts. - Centralized management. -
+Advanced marketing tools. - Higher usage limits.
+
+Allow: - Monthly subscriptions. - Annual subscriptions. - Upgrade. -
+Downgrade. - Cancellation. - Billing history. - Usage tracking.
+
+Design the billing system so it can support Stripe or another suitable
+payment provider for Japan and international customers. Do not activate
+real payment collection until the payment provider is properly
+configured.
+
+17. DATABASE AND BACKEND ARCHITECTURE
+
+Build the platform using a scalable architecture.
+
+Recommended technology:
+
+Frontend: - React. - TypeScript. - Modern CSS or Tailwind CSS. -
+Responsive component system.
+
+Backend: - Firebase Authentication. - Cloud Firestore. - Firebase
+Storage or Google Cloud Storage. - Cloud Functions or secure server-side
+APIs.
+
+AI: - Google Gemini API. - Google AI Studio for development and
+testing. - Suitable image-generation API. - Structured AI responses
+where appropriate.
+
+Integrations: - Meta Graph API. - Instagram Graph API. - Facebook Pages
+API. - Stripe or another payment gateway.
+
+Suggested database collections: - users - restaurants -
+restaurant_members - restaurant_branding - restaurant_menus -
+restaurant_assets - ai_generations - templates - designs - campaigns -
+content_calendar - social_accounts - scheduled_posts - published_posts -
+approvals - subscriptions - payments - notifications - activity_logs -
+admin_users
+
+Multi-tenant architecture: Every restaurant must have a unique
+restaurant ID.
+
+Example: User A → Restaurant ID 1001 User B → Restaurant ID 1002 User C
+→ Restaurant ID 1003
+
+Every restaurant’s data, files, generated designs, campaigns and social
+accounts must be isolated.
+
+Use secure database rules and backend authorization. Support multiple
+authorized team members per restaurant in the future.
+
+18. CLIENT ID, API KEYS AND OAUTH CONFIGURATION
+
+Create a dedicated integration configuration architecture.
+
+The application may need: - Google OAuth Client ID. - Google OAuth
+Client Secret. - Firebase project configuration. - Gemini API key. -
+Meta App ID. - Meta App Secret. - Instagram permissions. - Facebook
+permissions. - Payment provider API keys.
+
+Important implementation rules: 1. Client IDs may be used in frontend
+OAuth initialization when appropriate. 2. Client secrets must only be
+stored on the backend. 3. API keys must never be hardcoded into public
+source code. 4. Use environment variables and secure secret management.
+5. Use OAuth redirect URLs that match the provider configuration. 6.
+Validate authorization callbacks. 7. Store tokens securely. 8. Implement
+token refresh where supported. 9. Allow users to disconnect
+integrations. 10. Provide clear error messages when an integration is
+not configured.
+
+Create a settings page for authorized administrators to monitor
+integration status. Do not expose secrets to ordinary restaurant users.
+
+19. NOTIFICATIONS
+
+Create an in-app notification system.
+
+Notifications for: - Poster generation completed. - Content waiting for
+approval. - Post scheduled. - Post published successfully. - Publishing
+failed. - Social account disconnected. - Subscription updated. - Storage
+limit approaching. - AI generation limit reached.
+
+Support email notifications as an additional feature.
+
+20. ANALYTICS AND REPORTING
+
+Create a marketing analytics dashboard.
+
+Display: - Posts generated. - Posts published. - Posts scheduled. -
+Publishing success rate. - Content activity. - Connected accounts. -
+Available platform engagement metrics. - Campaign performance where
+supported by the APIs.
+
+Provide date filters: - Last 7 days. - Last 30 days. - Last 90 days. -
+Custom range.
+
+Never fabricate engagement numbers or marketing results. Clearly
+distinguish between actual platform data and estimated metrics.
+
+21. SECURITY AND PRIVACY
+
+Implement production-quality security.
+
+Requirements: - Secure authentication. - Role-based permissions. -
+Restaurant-level data isolation. - Private file storage. - Secure
+OAuth. - Server-side API calls. - Secret management. - Input
+validation. - File upload validation. - Rate limiting. - Abuse
+prevention. - Error handling. - Audit logs. - Account deletion. - Data
+export. - Privacy policy. - Terms and conditions.
+
+Follow applicable privacy and data protection requirements, including
+Japan’s APPI where relevant.
+
+22. USER EXPERIENCE AND WORKFLOW
+
+The complete user journey should be:
+
+STEP 1: User visits the website.
+
+STEP 2: User registers or logs in.
+
+STEP 3: User creates a restaurant profile.
+
+STEP 4: User uploads logo, food images, menus and brand assets.
+
+STEP 5: AI learns the restaurant’s brand identity and available
+information.
+
+STEP 6: User opens AI Marketing Studio.
+
+STEP 7: User selects a template or enters a natural-language
+instruction.
+
+STEP 8: AI generates a professional poster, caption or campaign.
+
+STEP 9: User previews and edits the content.
+
+STEP 10: User approves the content.
+
+STEP 11: User connects social media accounts.
+
+STEP 12: User schedules or authorizes publishing.
+
+STEP 13: The backend publishes approved content at the scheduled time.
+
+STEP 14: User tracks publishing history and available performance
+metrics.
+
+23. IMPORTANT DESIGN REQUIREMENTS FOR THE AI GENERATION ENGINE
+
+The AI must not generate random restaurant information.
+
+Always prioritize saved restaurant information.
+
+Rules: - Use actual restaurant logos. - Use actual uploaded food
+photographs whenever available. - Use actual menu names. - Use actual
+prices. - Preserve brand colours. - Follow selected templates. - Never
+invent discounts. - Never invent opening hours. - Never invent
+addresses. - Never change the restaurant’s identity. - Ask for missing
+essential promotional details. - Provide multiple design variations. -
+Support regeneration. - Maintain a history of previous generations.
+
+Create a reusable restaurant brand context that is supplied to the AI
+generation service for every relevant request.
+
+24. RESPONSIVE DESIGN
+
+The website must work perfectly on: - Desktop. - Laptop. - Tablet. -
+Mobile.
+
+On mobile: - Use a collapsible navigation menu. - Optimize poster
+previews. - Provide easy image uploads. - Make buttons touch-friendly. -
+Support mobile content approval. - Make the content calendar responsive.
+
+25. DEVELOPMENT AND IMPLEMENTATION INSTRUCTIONS
+
+Build this as a real functional web application, not just a static UI
+prototype.
+
+Development requirements: 1. Create a clean project structure. 2. Build
+reusable components. 3. Implement real navigation. 4. Implement working
+registration and login. 5. Connect the database. 6. Implement secure
+file uploads. 7. Build the restaurant profile system. 8. Implement the
+AI generation workflow. 9. Build the template management system. 10.
+Implement content calendars. 11. Prepare social media OAuth
+integrations. 12. Implement approval workflows. 13. Implement scheduled
+publishing. 14. Build admin management. 15. Prepare subscription
+management. 16. Add loading states. 17. Add empty states. 18. Add error
+states. 19. Test all major workflows. 20. Make the application
+deployable.
+
+Do not use fake buttons, non-functional forms or decorative dashboard
+elements pretending to be working features.
+
+If a third-party API is not configured, build the integration interface
+and clearly display that configuration is required. Do not pretend that
+an operation succeeded.
+
+Use realistic demo data only in a clearly identified demo environment.
+
+26. BUILDING STRATEGY
+
+Develop the platform in stages.
+
+PHASE 1 – FOUNDATION - Website homepage. - Registration. - Login. -
+Restaurant onboarding. - Dashboard. - Restaurant profiles. - Database. -
+File storage.
+
+PHASE 2 – AI MARKETING - AI assistant. - Poster generation. - Caption
+generation. - Image library. - Template library. - Brand memory.
+
+PHASE 3 – CONTENT MANAGEMENT - Content calendar. - Campaign generator. -
+Draft management. - Approval system.
+
+PHASE 4 – SOCIAL MEDIA - Google and Meta integration configuration. -
+Instagram connection. - Facebook connection. - Scheduling. - Automatic
+publishing. - Publishing history.
+
+PHASE 5 – BUSINESS MANAGEMENT - Admin dashboard. - Subscription plans. -
+Payments. - Analytics. - Notifications.
+
+PHASE 6 – PRODUCTION - Security audit. - Performance optimization. -
+Mobile optimization. - Testing. - Deployment. - Monitoring.
+
+FINAL INSTRUCTION TO GOOGLE AI STUDIO
+
+First understand the entire project architecture and requirements.
+
+Build the application with a premium, modern and professional SaaS
+interface.
+
+Do not reduce this project to a simple poster generator.
+
+The ultimate goal is to create an AI-powered digital marketing
+department for every restaurant.
+
+Each restaurant should have its own secure account, personal library,
+brand identity, AI assistant, design templates, content calendar,
+campaign manager, approval system and social media publishing
+integrations.
+
+The platform should be scalable, multilingual, secure and commercially
+ready.
+
+Start by building the complete frontend experience and core application
+architecture. Then implement the backend, database, authentication,
+storage and integrations in a structured way.
+
+Prioritize a working, connected product over a beautiful but
+non-functional prototype.
+
+Make thoughtful technical decisions, document required environment
+variables and external service configurations, and clearly identify any
+functionality that still requires API credentials or external approval.
+
+RECOMMENDED BUILD ORDER
+
+Build the first usable version around five essential features: 1.
+Restaurant account and personal library: Every restaurant gets its own
+private identity and storage. 2. AI poster generator: The main
+attraction of the platform. 3. Professional template library: Makes the
+generated content consistently attractive. 4. AI monthly content
+planner: Gives restaurant owners ongoing marketing value. 5. Content
+approval and social publishing: Turns the website into an actual
+marketing automation platform.
+
+Once these work reliably, expand into subscriptions, advanced analytics
+and agency management.
+
+IMPORTANT ARCHITECTURAL DECISION
+
+Give every restaurant a permanent restaurantId and use it throughout the
+database, file storage, AI context, generated content and social
+connections. This will prevent data mixing as the platform grows.
