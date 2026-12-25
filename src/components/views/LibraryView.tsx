@@ -9,7 +9,7 @@ interface LibraryViewProps {
   menuItems: MenuItem[];
   templates: TemplateItem[];
   onUseTemplate: (template: TemplateItem) => void;
-  onAddAsset: (asset: AssetRecord) => void;
+  onUploadFile: (file: File, folder: LibraryFolder) => Promise<void>;
   onDeleteAsset: (assetId: string) => void;
   onRenameAsset: (assetId: string, newName: string) => void;
   onAddMenuItem: (item: MenuItem) => void;
@@ -22,7 +22,7 @@ export function LibraryView({
   menuItems,
   templates,
   onUseTemplate,
-  onAddAsset,
+  onUploadFile,
   onDeleteAsset,
   onRenameAsset,
   onAddMenuItem,
@@ -49,37 +49,11 @@ export function LibraryView({
     return true;
   });
 
-  function processFiles(fileList: FileList | null) {
-    if (!fileList) return;
+  async function processFiles(files: FileList | null) {
+    if (!files) return;
     setUploadError('');
-    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf', 'video/mp4'];
-    Array.from(fileList).forEach((file) => {
-      if (!allowed.includes(file.type)) {
-        setUploadError(`Unsupported file type: ${file.name}. Use JPG, PNG, WebP, GIF, PDF, or MP4.`);
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        setUploadError(`${file.name} exceeds the 5 MB upload validation limit.`);
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const targetFolder: LibraryFolder = folder === 'all' ? 'food-images' : folder;
-        onAddAsset({
-          assetId: `asset-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-          restaurantId: restaurant.restaurantId,
-          ownerId: restaurant.ownerId,
-          name: file.name,
-          folder: targetFolder,
-          mimeType: file.type,
-          sizeBytes: file.size,
-          previewUrl: typeof reader.result === 'string' ? reader.result : '',
-          tags: targetFolder,
-          createdAtIso: new Date().toISOString(),
-        });
-      };
-      reader.readAsDataURL(file);
-    });
+    const target: LibraryFolder=folder==='all'?'food-images':folder;
+    for (const file of Array.from(files)) { try { await onUploadFile(file,target); } catch(e) { setUploadError(e instanceof Error?e.message:'Upload failed'); } }
   }
 
   function handleMenuSubmit(e: React.FormEvent) {
@@ -109,7 +83,7 @@ export function LibraryView({
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">My Library</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Private path: <span className="font-mono text-xs">/restaurants/{restaurant.restaurantId}/</span>
+            Private path: <span className="font-mono text-xs">/users/{restaurant.ownerId}/restaurants/{restaurant.restaurantId}/</span>
           </p>
         </div>
 
@@ -150,7 +124,7 @@ export function LibraryView({
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
-              processFiles(e.dataTransfer.files);
+              void processFiles(e.dataTransfer.files);
             }}
             className={`block rounded-xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${
               dragOver
@@ -167,7 +141,7 @@ export function LibraryView({
               type="file"
               multiple
               accept="image/*,application/pdf,video/mp4"
-              onChange={(e) => processFiles(e.target.files)}
+              onChange={(e) => { void processFiles(e.target.files); }}
               className="hidden"
             />
           </label>

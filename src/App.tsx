@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { uploadPrivateAsset, privatePreview, removePrivateAsset } from './lib/privateAssets';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
   collection,
@@ -12,6 +13,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import {
   BarChart3,
@@ -136,6 +138,8 @@ function TablecraftApp() {
   const [language, setLanguage] = useState<AppLanguage>('en');
   const [authReady, setAuthReady] = useState(false);
   const [workspaceLoading, setWorkspaceLoading] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [authError, setAuthError] = useState('');
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
@@ -187,14 +191,18 @@ function TablecraftApp() {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
+      setVerified(Boolean(user?.emailVerified));
       setAuthReady(true);
       if (user) {
         setIsDemoMode(false);
+        if (!user.emailVerified) { setWorkspaceLoading(false); return; }
         setWorkspaceLoading(true);
         try {
-          await hydrateUserWorkspace(user, pendingExtras);
+          await hydrateUserWorkspace(user, pendingExtras || JSON.parse(sessionStorage.getItem('registrationExtras') || 'null') || undefined);
           setPendingExtras(undefined);
-        } finally {
+          sessionStorage.removeItem('registrationExtras');
+          setAuthError('');
+        } catch { setAuthError('Workspace could not be loaded. Please retry.'); } finally {
           setWorkspaceLoading(false);
         }
       } else {
@@ -233,8 +241,9 @@ function TablecraftApp() {
 
       let activeRestaurantId = '';
       if (!userSnap.exists()) {
-        activeRestaurantId = `rest-${user.uid.slice(0, 8).replace(/[^a-zA-Z0-9]/g, '')}`;
-        await setDoc(userRef, {
+        activeRestaurantId = `rest-${user.uid}`;
+        const batch = writeBatch(db);
+        batch.set(userRef, {
           uid: user.uid,
           fullName: extras?.fullName || user.displayName || user.email?.split('@')[0] || 'Restaurant Owner',
           email: user.email || '',
@@ -279,16 +288,17 @@ function TablecraftApp() {
           onboardingCompleted: false,
           status: 'active',
         };
-        await setDoc(doc(db, 'restaurants', activeRestaurantId), {
+        batch.set(doc(db, 'restaurants', activeRestaurantId), {
           ...newRest,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
+        await batch.commit();
 
         setRestaurant(newRest);
         setPosterDraft(createInitialPosterDraft(newRest));
         setMenuItems([]);
-        setAssets(DEMO_ASSETS.map((a) => ({ ...a, restaurantId: activeRestaurantId, ownerId: user.uid })));
+        setAssets([]);
         setDesigns([]);
         setCampaigns([]);
         setCalendarEntries([]);
@@ -330,11 +340,12 @@ function TablecraftApp() {
           setNeedsOnboarding(!rData.onboardingCompleted);
 
           // Load isolated tenant subcollections
-          const [menusSnap, designsSnap, campSnap, calSnap] = await Promise.all([
+          const [menusSnap, designsSnap, campSnap, calSnap, assetsSnap] = await Promise.all([
             getDocs(query(collection(db, 'restaurants', activeRestaurantId, 'menus'), where('ownerId', '==', user.uid), limit(50))),
             getDocs(query(collection(db, 'restaurants', activeRestaurantId, 'designs'), where('ownerId', '==', user.uid), limit(50))),
             getDocs(query(collection(db, 'restaurants', activeRestaurantId, 'campaigns'), where('ownerId', '==', user.uid), limit(30))),
             getDocs(query(collection(db, 'restaurants', activeRestaurantId, 'calendar'), where('ownerId', '==', user.uid), limit(60))),
+            getDocs(query(collection(db, 'restaurants', activeRestaurantId, 'assets'), where('ownerId', '==', user.uid), limit(100))),
           ]);
 
           setMenuItems(menusSnap.docs.map((d) => d.data() as MenuItem));
@@ -371,12 +382,37 @@ function TablecraftApp() {
           setCalendarEntries(
             calSnap.docs.map((d) => d.data() as CalendarEntry)
           );
-          setAssets(DEMO_ASSETS.map((a) => ({ ...a, restaurantId: activeRestaurantId, ownerId: user.uid })));
+          setAssets(await Promise.all(assetsSnap.docs.map(async d => {
+            const raw=d.data();
+            const a={...raw,createdAtIso:raw.createdAt?.toDate?.().toISOString() || ''} as AssetRecord;
+            try { a.previewUrl=await privatePreview(a); } catch { a.previewUrl=''; }
+            return a;
+          })));
         }
       }
     } catch (error) {
       handleFirestoreError(error, OperationType.GET, `users/${user.uid}`);
     }
+  }
+
+  async function handleUploadFile(file: File, folder: AssetRecord['folder']) {
+    if (isDemoMode || !firebaseUser?.emailVerified || restaurant.ownerId!==firebaseUser.uid) throw new Error('Verified restaurant owner required');
+    const a=await uploadPrivateAsset(firebaseUser.uid,restaurant.restaurantId,folder,file);
+    const {previewUrl,createdAtIso,...record}=a;
+    try { await setDoc(doc(db,'restaurants',restaurant.restaurantId,'assets',a.assetId),{...record,createdAt:serverTimestamp()}); }
+    catch(e){ await removePrivateAsset(a).catch(()=>undefined); throw e; }
+    try { a.previewUrl=await privatePreview(a); } catch { a.previewUrl=''; }
+    setAssets(prev=>[a,...prev]);
+  }
+  async function handleDeleteAsset(id: string) {
+    const a=assets.find(x=>x.assetId===id);
+    if(!a || !firebaseUser || a.ownerId!==firebaseUser.uid)return;
+    try { await removePrivateAsset(a); await deleteDoc(doc(db,'restaurants',restaurant.restaurantId,'assets',id)); if(a.previewUrl.startsWith('blob:'))URL.revokeObjectURL(a.previewUrl); setAssets(prev=>prev.filter(x=>x.assetId!==id)); } catch { setAuthError('Delete failed. Reload and retry.'); }
+  }
+  async function handleRenameAsset(id: string,name: string) {
+    if(!name.trim() || !firebaseUser)return;
+    const n=name.slice(0,180);
+    try { await updateDoc(doc(db,'restaurants',restaurant.restaurantId,'assets',id),{name:n}); setAssets(prev=>prev.map(a=>a.assetId===id?{...a,name:n}:a)); } catch { setAuthError('Rename failed. Reload and retry.'); }
   }
 
   function enterDemoWorkspace() {
@@ -640,6 +676,8 @@ function TablecraftApp() {
     );
   }
 
+  if (firebaseUser && !verified) return <main className="p-8"><p>Verify your email to open your private workspace.</p><button onClick={async () => { await firebaseUser.reload(); const token=await firebaseUser.getIdTokenResult(true); if(token.claims.email_verified){ setVerified(true); setWorkspaceLoading(true); try { await hydrateUserWorkspace(firebaseUser, JSON.parse(sessionStorage.getItem('registrationExtras') || 'null') || undefined); sessionStorage.removeItem('registrationExtras'); setAuthError(''); } catch { setAuthError('Workspace could not be loaded.'); } finally { setWorkspaceLoading(false); } } else setAuthError('Email is not verified yet.'); }}>I verified my email</button><button onClick={() => signOut(auth)}>Sign out</button>{authError}</main>;
+  if (firebaseUser && authError) return <main className="p-8"><p role="alert">{authError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => signOut(auth)}>Sign out</button></main>;
   // Public SaaS Homepage when not logged in and not in demo mode
   if (!firebaseUser && !isDemoMode) {
     return (
@@ -657,6 +695,7 @@ function TablecraftApp() {
             onEnterDemo={() => { setAuthModal(null); enterDemoWorkspace(); }}
             onSuccessGoogle={(extras) => {
               setPendingExtras(extras);
+              if (extras) sessionStorage.setItem('registrationExtras', JSON.stringify(extras));
               setAuthModal(null);
             }}
           />
@@ -960,14 +999,9 @@ function TablecraftApp() {
                 });
                 setActiveTab('posters');
               }}
-              onAddAsset={(a) => {
-                setAssets((prev) => [a, ...prev]);
-                addLog('Asset Uploaded', `Added "${a.name}" to /${a.folder}/.`);
-              }}
-              onDeleteAsset={(id) => setAssets((prev) => prev.filter((a) => a.assetId !== id))}
-              onRenameAsset={(id, newName) =>
-                setAssets((prev) => prev.map((a) => (a.assetId === id ? { ...a, name: newName } : a)))
-              }
+              onUploadFile={handleUploadFile}
+              onDeleteAsset={(id) => { void handleDeleteAsset(id); }}
+              onRenameAsset={(id,name) => { void handleRenameAsset(id,name); }}
               onAddMenuItem={handleAddMenuItem}
               onDeleteMenuItem={handleDeleteMenuItem}
             />

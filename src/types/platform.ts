@@ -115,6 +115,7 @@ export interface AssetRecord {
   mimeType: string;
   sizeBytes: number;
   previewUrl: string;
+  storagePath?: string;
   tags: string;
   createdAtIso: string;
 }

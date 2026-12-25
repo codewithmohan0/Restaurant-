@@ -132,7 +132,7 @@ service cloud.firestore {
 
     function isValidAsset(data, restId, assetId) {
       return data.keys().hasAll(['assetId', 'restaurantId', 'ownerId', 'name', 'folder', 'mimeType', 'sizeBytes', 'createdAt'])
-        && data.keys().hasOnly(['assetId', 'restaurantId', 'ownerId', 'name', 'folder', 'mimeType', 'sizeBytes', 'previewUrl', 'tags', 'createdAt'])
+        && data.keys().hasOnly(['assetId', 'restaurantId', 'ownerId', 'name', 'folder', 'mimeType', 'sizeBytes', 'storagePath', 'tags', 'createdAt'])
         && data.assetId is string && data.assetId == assetId && isValidId(data.assetId)
         && data.restaurantId is string && data.restaurantId == restId
         && data.ownerId is string && isValidId(data.ownerId)
@@ -140,7 +140,7 @@ service cloud.firestore {
         && data.folder in ['logos', 'food-images', 'menu', 'interior', 'exterior', 'staff', 'brand-assets', 'generated-posters', 'videos', 'documents', 'campaigns', 'approved-content']
         && data.mimeType is string && data.mimeType.size() <= 100
         && data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 52428800
-        && isOptString(data, 'previewUrl', 600)
+        && data.storagePath is string && data.storagePath == 'users/' + data.ownerId + '/restaurants/' + restId + '/' + data.folder + '/' + assetId
         && isOptString(data, 'tags', 200)
         && data.createdAt is timestamp;
     }
@@ -253,6 +253,8 @@ service cloud.firestore {
       allow create: if isValidId(userId)
         && isOwner(userId)
         && isValidUser(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().activeRestaurantId == 'rest-' + userId
         && incoming().plan == 'free'
         && incoming().status == 'active'
         && incoming().createdAt == request.time
@@ -260,6 +262,8 @@ service cloud.firestore {
       allow update: if isValidId(userId)
         && isValidUser(incoming(), userId)
         && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().activeRestaurantId == existing().activeRestaurantId
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
@@ -274,13 +278,14 @@ service cloud.firestore {
 
     match /restaurants/{restaurantId} {
       allow get: if isValidId(restaurantId) && (
-        (isVerified() && existing().ownerId == request.auth.uid) || isAdmin()
+        (isVerified() && (existing().ownerId == request.auth.uid || (!exists(/databases/$(database)/documents/restaurants/$(restaurantId)) && restaurantId == 'rest-' + request.auth.uid))) || isAdmin()
       );
       allow list: if (isVerified() && resource.data.ownerId == request.auth.uid) || isAdmin();
       allow create: if isValidId(restaurantId)
         && isVerified()
         && isValidRestaurant(incoming(), restaurantId)
         && incoming().ownerId == request.auth.uid
+        && restaurantId == 'rest-' + request.auth.uid
         && incoming().status == 'active'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
@@ -324,8 +329,8 @@ service cloud.firestore {
       }
 
       match /assets/{assetId} {
-        allow get: if isValidId(assetId) && (isRestaurantOwner(restaurantId) || isAdmin());
-        allow list: if (isVerified() && resource.data.ownerId == request.auth.uid) || isAdmin();
+        allow get: if isValidId(assetId) && isRestaurantOwner(restaurantId);
+        allow list: if isRestaurantOwner(restaurantId);
         allow create: if isValidId(assetId)
           && isValidAsset(incoming(), restaurantId, assetId)
           && incoming().ownerId == request.auth.uid
@@ -336,7 +341,7 @@ service cloud.firestore {
           && incoming().ownerId == existing().ownerId
           && incoming().restaurantId == existing().restaurantId
           && incoming().createdAt == existing().createdAt
-          && (isAdmin() || (isRestaurantOwner(restaurantId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'folder', 'tags'])));
+          && (isAdmin() || (isRestaurantOwner(restaurantId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tags'])));
         allow delete: if isValidId(assetId) && (isRestaurantOwner(restaurantId) || isAdmin());
       }
 

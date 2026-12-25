@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
+import { verifiedFirebaseUser } from "./src/lib/firebaseToken";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -67,7 +68,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  const url=new URL(request.url);
  if(url.pathname==="/api/health")return json({ok:true,timestamp:new Date().toISOString()});
  if(url.pathname==="/api/integrations/status")return json({gemini:{configured:Boolean(env.GEMINI_API_KEY&&env.GEMINI_API_KEY!=="MY_GEMINI_API_KEY"),label:"Gemini AI Marketing Engine"},meta:{configured:false,label:"Meta Graph API (Instagram & Facebook)",ownerManaged:true},stripe:{configured:false,label:"Stripe Billing (Japan & International)",ownerManaged:true}});
- if(url.pathname.startsWith("/api/ai/")){if(request.method!=="POST")return json({error:"Method not allowed."},405);let body;try{body=await request.json()}catch{return json({error:"Invalid JSON body."},400)}return api(url.pathname,body,env);}
+ if(url.pathname.startsWith("/api/ai/")){if(!await verifiedFirebaseUser(request))return json({error:"Verified Firebase authentication required."},401);if(request.method!=="POST")return json({error:"Method not allowed."},405);let body;try{body=await request.json()}catch{return json({error:"Invalid JSON body."},400)}return api(url.pathname,body,env);}
  if(url.pathname==="/api/social/connect/init"||url.pathname==="/api/billing/checkout-preview")return json({configured:false,ownerManaged:true,message:"Intentionally left for owner configuration."},503);
  if(url.pathname.startsWith("/api/"))return json({error:"API route not found."},404);
  return env.ASSETS.fetch(request);

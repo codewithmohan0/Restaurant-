@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
+  sendEmailVerification,
   signInWithEmailAndPassword,
   signInWithPopup,
 } from 'firebase/auth';
@@ -69,7 +70,8 @@ export function AuthModal({ mode: initialMode, onClose, onSuccessGoogle, onEnter
         await sendPasswordResetEmail(auth, email.trim());
         setInfo('Password reset link sent if the account exists and email/password auth is enabled.');
       } else if (mode === 'register') {
-        await createUserWithEmailAndPassword(auth, email.trim(), password);
+        const credential=await createUserWithEmailAndPassword(auth, email.trim(), password);
+        await sendEmailVerification(credential.user);
         onSuccessGoogle({
           fullName: fullName.trim() || email.split('@')[0],
           phone: phone.trim(),
