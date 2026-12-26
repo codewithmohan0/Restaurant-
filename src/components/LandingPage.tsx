@@ -93,7 +93,7 @@ export function LandingPage({
             href="#top"
             className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            Tablecraft
+            Saitama Designs
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -167,10 +167,10 @@ export function LandingPage({
                 Built for Nepali &amp; Indian restaurants in Japan · Expanding worldwide
               </p>
               <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold tracking-[-0.03em] leading-[1.06] text-slate-900 dark:text-white text-balance">
-                Your Restaurant’s AI Marketing Team. Always Ready.
+                Restaurant Marketing and Digital Menus. In One Place.
               </h1>
               <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Create stunning food promotions, generate social media content, and automate your restaurant marketing — all from one intelligent platform.
+                Create weekly social posts, festival promotions and captions with AI. Review every post before scheduling. Manage digital menus and update them without reprinting table QR codes.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
