@@ -167,7 +167,7 @@ export function LandingPage({
                 Built for Nepali &amp; Indian restaurants in Japan · Expanding worldwide
               </p>
               <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold tracking-[-0.03em] leading-[1.06] text-slate-900 dark:text-white text-balance">
-                Restaurant Marketing and Digital Menus. In One Place.
+                Your Restaurant Marketing and QR Menu Platform.
               </h1>
               <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                 Create weekly social posts, festival promotions and captions with AI. Review every post before scheduling. Manage digital menus and update them without reprinting table QR codes.
@@ -369,7 +369,7 @@ export function LandingPage({
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-blue-700 dark:text-blue-400">Platform Capabilities</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
-              One intelligent marketing department for every location
+              Automate your restaurant marketing, without an agency
             </h2>
           </div>
 
@@ -452,7 +452,7 @@ export function LandingPage({
               },
               {
                 title: 'Growing Multi-Location Kitchens',
-                desc: 'Manage Japanese, Korean, Chinese, or global outlets from isolated restaurant IDs under one agency workspace.',
+                desc: 'Manage multiple restaurant branches and keep each branch’s information separate.',
                 img: IMAGES.chickenBiryani,
               },
             ].map((useCase) => (
@@ -580,7 +580,7 @@ export function LandingPage({
           <div className="mt-8 grid md:grid-cols-3 gap-6">
             {[
               {
-                quote: 'Before Tablecraft we waited days for freelance flyers. Now we export Japanese and English dinner posters using our actual biryani photos in minutes.',
+                quote: 'Before Saitama Designs we waited days for freelance flyers. Now we export Japanese and English dinner posters using our actual biryani photos in minutes.',
                 author: 'Arjun Thapa (Demo)',
                 role: 'Owner · Sample Nepali Kitchen, Shin-Okubo',
               },
@@ -643,7 +643,7 @@ export function LandingPage({
                 Questions about onboarding your restaurant group?
               </h2>
               <p className="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Reach out for multi-location setup, agency accounts, or help connecting your Meta Business accounts in Japan.
+                Reach out for branch management or help connecting your Meta Business accounts in Japan.
               </p>
               <p className="mt-6 text-sm text-slate-700 dark:text-slate-300">hello@tablecraft.example</p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Tokyo · Serving restaurants worldwide</p>
@@ -715,9 +715,9 @@ export function LandingPage({
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1119]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <p className="font-display font-bold text-slate-900 dark:text-white">Tablecraft</p>
+            <p className="font-display font-bold text-slate-900 dark:text-white">Saitama Designs</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              © 2026 Tablecraft · AI Restaurant Marketing &amp; Automation Platform
+              © 2026 Saitama Designs · AI Restaurant Marketing &amp; Automation Platform
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-xs text-slate-600 dark:text-slate-400">
@@ -796,7 +796,7 @@ export function LandingPage({
             <div className="mt-4 text-sm text-slate-600 dark:text-slate-400 space-y-3 leading-relaxed">
               {legalModal === 'privacy' ? (
                 <>
-                  <p>Tablecraft isolates every restaurant’s menu, photographs, generated posters, and account records under its permanent tenant ID in alignment with Japan’s Act on the Protection of Personal Information (APPI).</p>
+                  <p>Saitama Designs isolates every restaurant’s menu, photographs, generated posters, and account records under its permanent tenant ID in alignment with Japan’s Act on the Protection of Personal Information (APPI).</p>
                   <p>Private API keys and OAuth client secrets are stored strictly on the server. Users may export or delete their restaurant records from Settings.</p>
                 </>
               ) : (
