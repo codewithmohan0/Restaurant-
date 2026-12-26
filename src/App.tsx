@@ -1035,7 +1035,14 @@ function TablecraftApp() {
                     const batch = writeBatch(db);
                     for (const entry of changed) {
                       if (entry.restaurantId !== restaurant.restaurantId || entry.ownerId !== firebaseUser.uid) throw new Error('Invalid restaurant ownership.');
-                      batch.set(doc(db, 'restaurants', restaurant.restaurantId, 'calendar', entry.entryId), entry);
+                      const existing = calendarEntries.some(e => e.entryId === entry.entryId);
+                      const ref = doc(db, 'restaurants', restaurant.restaurantId, 'calendar', entry.entryId);
+                      if (existing) {
+                        const { entryId, restaurantId, ownerId, ...fields } = entry;
+                        batch.update(ref, { ...fields, updatedAt: serverTimestamp() });
+                      } else {
+                        batch.set(ref, { ...entry, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+                      }
                     }
                     await batch.commit();
                   }
