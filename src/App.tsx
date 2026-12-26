@@ -1027,7 +1027,21 @@ function TablecraftApp() {
               menuItems={menuItems}
               entries={calendarEntries}
               language={language}
-              onReplaceEntries={setCalendarEntries}
+              onReplaceEntries={async (entries) => {
+                if (!isDemoMode) {
+                  if (!firebaseUser?.emailVerified) throw new Error('Sign in to save your calendar.');
+                  const changed = entries.filter(e => !calendarEntries.some(old => old.entryId === e.entryId && JSON.stringify(old) === JSON.stringify(e)));
+                  if (changed.length) {
+                    const batch = writeBatch(db);
+                    for (const entry of changed) {
+                      if (entry.restaurantId !== restaurant.restaurantId || entry.ownerId !== firebaseUser.uid) throw new Error('Invalid restaurant ownership.');
+                      batch.set(doc(db, 'restaurants', restaurant.restaurantId, 'calendar', entry.entryId), entry);
+                    }
+                    await batch.commit();
+                  }
+                }
+                setCalendarEntries(entries);
+              }}
               onUpdateStatus={(entryId, status) => {
                 setCalendarEntries((prev) => prev.map((e) => (e.entryId === entryId ? { ...e, status } : e)));
                 addLog('Calendar Updated', `Entry moved to ${status.replace('_', ' ')}.`);
