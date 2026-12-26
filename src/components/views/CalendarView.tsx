@@ -8,7 +8,7 @@ interface CalendarViewProps {
   menuItems: MenuItem[];
   entries: CalendarEntry[];
   language: AppLanguage;
-  onReplaceEntries: (entries: CalendarEntry[]) => void;
+  onReplaceEntries: (entries: CalendarEntry[]) => void | Promise<void>;
   onUpdateStatus: (entryId: string, status: ContentStatus) => void;
   onDeleteEntry: (entryId: string) => void;
   onIncrementAiUsage: () => void;
@@ -35,6 +35,7 @@ export function CalendarView({
   const [cadence, setCadence] = useState(3);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
+  const [weekStart, setWeekStart] = useState(() => new Date().toISOString().slice(0, 10));
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
   const filtered = entries
@@ -91,7 +92,7 @@ export function CalendarView({
         entryId: `cal-${Date.now()}-${idx}`,
         restaurantId: restaurant.restaurantId,
         ownerId: restaurant.ownerId,
-        date: `${month}-${String(Math.max(1, Math.min(28, item.day || idx + 1))).padStart(2, '0')}`,
+        date: `${month}-${String(Math.max(1, Math.min(new Date(Number(month.slice(0, 4)), Number(month.slice(5)), 0).getDate(), item.day || idx + 1))).padStart(2, '0')}`,
         title: item.title,
         pillar: item.pillar,
         platform: item.platform === 'facebook' || item.platform === 'both' ? item.platform : 'instagram',
@@ -99,7 +100,7 @@ export function CalendarView({
         captionDraft: item.captionDraft,
         status: 'waiting_approval',
       }));
-      onReplaceEntries(generated);
+      await onReplaceEntries([...entries.filter(e => !e.date.startsWith(month)), ...generated]);
       onIncrementAiUsage();
       onLog('Monthly Calendar Generated', `Created ${generated.length} planned entries for ${month}.`);
     } catch (err) {
@@ -192,6 +193,17 @@ export function CalendarView({
             <option value="scheduled">Scheduled</option>
             <option value="published">Published</option>
           </select>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="text-xs">Week starts <input type="date" value={weekStart} onChange={e => setWeekStart(e.target.value)} className="ml-2 rounded border p-1 bg-transparent" /></label>
+          <button className="rounded-lg bg-emerald-700 text-white px-3 py-2 text-xs" onClick={async () => {
+            const end = new Date(weekStart + 'T00:00:00Z'); end.setUTCDate(end.getUTCDate() + 7);
+            const endDate = end.toISOString().slice(0, 10);
+            const pending = entries.filter(e => e.date >= weekStart && e.date < endDate && (e.status === 'draft' || e.status === 'waiting_approval'));
+            if (!pending.length) { setError('No pending posts in this week.'); return; }
+            try { await onReplaceEntries(entries.map(e => pending.some(p => p.entryId === e.entryId) ? {...e, status: 'approved'} : e)); setError(''); }
+            catch { setError('Could not approve the week.'); }
+          }}>Approve entire week</button>
         </div>
         {error ? <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p> : null}
       </div>
