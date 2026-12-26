@@ -27,11 +27,12 @@ export function CalendarView({
   onLog,
 }: CalendarViewProps) {
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
-  const [month, setMonth] = useState('2026-12');
+  const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
   const [includeJapanHolidays, setIncludeJapanHolidays] = useState(true);
   const [includeNepaliFestivals, setIncludeNepaliFestivals] = useState(true);
   const [includeIndianFestivals, setIncludeIndianFestivals] = useState(false);
   const [focusNote, setFocusNote] = useState('');
+  const [cadence, setCadence] = useState(3);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -73,6 +74,7 @@ export function CalendarView({
           includeJapanHolidays,
           includeNepaliFestivals,
           includeIndianFestivals,
+          postsPerWeek: cadence,
           focusNote,
         }),
       });
@@ -113,7 +115,7 @@ export function CalendarView({
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Content Calendar</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Opt-in cultural planning tuned to your restaurant’s location and cuisine preferences.
+            Generate weekly restaurant posts and festival promotions. Review every draft before scheduling.
           </p>
         </div>
 
@@ -165,6 +167,7 @@ export function CalendarView({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-slate-300">
+          <label className="flex items-center gap-2">Posts per week<select value={cadence} onChange={(e) => setCadence(Number(e.target.value))} className="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B0E14]">{[1,2,3,4,5,6,7].map(n => <option key={n} value={n}>{n}</option>)}</select></label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked={includeJapanHolidays} onChange={(e) => setIncludeJapanHolidays(e.target.checked)} />
             Japanese holidays
