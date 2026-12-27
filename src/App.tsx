@@ -755,7 +755,7 @@ function TablecraftApp() {
     <div className="flex flex-col h-full">
       <div className="h-20 px-5 flex items-center justify-between border-b border-[#ded8c9] dark:border-[#34483a] shrink-0">
         <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-          Saitama Designs
+          Saitama Management
         </span>
         <button onClick={() => setMobileSidebarOpen(false)} className="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
           <X className="w-5 h-5" />
