@@ -2,60 +2,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Noto Sans JP", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-sans: "DM Sans", "Noto Sans JP", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  html {
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-  }
-
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
-  }
-
-  button, a {
-    cursor: pointer;
-  }
-
+  html { font-family: var(--font-sans); scroll-behavior: smooth; }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); }
+  button, a { cursor: pointer; }
+  body { background: #f5f1e8; }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.text-balance { text-wrap: balance; }
 
-.text-balance {
-  text-wrap: balance;
-}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(98, 111, 85, .35); border-radius: 9999px; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(190, 177, 143, .45); }
+::-webkit-scrollbar-thumb:hover { background: rgba(98, 111, 85, .6); }
 
-/* Custom sleek scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+/* Saitama botanical editorial system */
+:root {
+  --saitama-ink: #172a22;
+  --saitama-forest: #173b2e;
+  --saitama-forest-deep: #10291f;
+  --saitama-sage: #77836b;
+  --saitama-gold: #b69a62;
+  --saitama-paper: #f6f2e9;
+  --saitama-line: #ded8c9;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
-  border-radius: 9999px;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.55);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.55);
-}
+body { color: var(--saitama-ink); }
+[class*="bg-[#F8F9FB]"] { background-color: var(--saitama-paper) !important; }
+[class*="bg-white"] { background-color: #fffdf8 !important; }
+[class*="border-slate-200"], [class*="border-slate-300"] { border-color: var(--saitama-line) !important; }
+[class*="text-blue-700"], [class*="text-blue-600"], [class*="text-blue-400"] { color: var(--saitama-forest) !important; }
+[class*="bg-blue-700"], [class*="bg-blue-600"] { background-color: var(--saitama-forest) !important; }
+[class*="hover\\:bg-blue-800"]:hover, [class*="hover\\:bg-blue-500"]:hover { background-color: var(--saitama-forest-deep) !important; }
+[class*="ring-blue-600"] { --tw-ring-color: var(--saitama-sage) !important; }
+[class*="rounded-xl"], [class*="rounded-2xl"] { border-radius: 1.1rem; }
+main h1, main h2 { letter-spacing: -.035em; }
+.font-display { letter-spacing: -.025em; }
+button { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+button:hover { transform: translateY(-1px); }
+[class*="shadow"] { --tw-shadow-color: rgba(34, 47, 35, .08); }
+.dark body { background: #111d17; }
+.dark [class*="bg-[#0B0E14]"] { background-color: #111d17 !important; }
+.dark [class*="bg-[#121620]"], .dark [class*="bg-[#0F131C]"] { background-color: #19271f !important; }
+.dark [class*="border-slate-800"], .dark [class*="border-slate-700"] { border-color: #34483a !important; }
+.dark [class*="text-blue-400"], .dark [class*="text-blue-500"] { color: #c4b181 !important; }
+.dark [class*="bg-blue-600"], .dark [class*="bg-blue-700"] { background-color: #315442 !important; }
