@@ -85,7 +85,7 @@ export function LandingPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-slate-900 dark:bg-[#0B0E14] dark:text-slate-100">
+    <div className="saitama-site min-h-screen bg-[#F8F9FB] text-slate-900 dark:bg-[#0B0E14] dark:text-slate-100">
       {/* Strictly 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-40 bg-[#F8F9FB]/90 dark:bg-[#0B0E14]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
@@ -120,7 +120,7 @@ export function LandingPage({
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={() => onOpenAuth('register')}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium rounded-xl bg-[#173B2E] hover:bg-[#10291F] dark:bg-[#315442] dark:hover:bg-[#244432] text-white transition-colors whitespace-nowrap shrink-0"
             >
               Start Free
             </button>
@@ -149,7 +149,7 @@ export function LandingPage({
               </button>
               <button
                 onClick={() => { setMobileMenuOpen(false); onOpenAuth('register'); }}
-                className="flex-1 py-2.5 text-sm font-medium rounded-lg bg-blue-700 text-white"
+                className="flex-1 py-2.5 text-sm font-medium rounded-lg bg-[#173B2E] text-white"
               >
                 Start Free
               </button>
@@ -164,13 +164,13 @@ export function LandingPage({
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Built for Nepali &amp; Indian restaurants in Japan · Expanding worldwide
+                MADE FOR THE NEXT GENERATION OF RESTAURANT OWNERS · JAPAN
               </p>
               <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold tracking-[-0.03em] leading-[1.06] text-slate-900 dark:text-white text-balance">
-                Your Restaurant Marketing and QR Menu Platform.
+                Your restaurant’s marketing team.\nBuilt into one beautiful platform.
               </h1>
               <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Create weekly social posts, festival promotions and captions with AI. Review every post before scheduling. Manage digital menus and update them without reprinting table QR codes.
+                From scroll-stopping food campaigns to live QR menus, Saitama keeps your restaurant looking sharp and running smoothly. Create in English, Japanese, Nepali or Hindi — then review everything before it goes live.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
@@ -218,7 +218,7 @@ export function LandingPage({
                 <div>
                   <p className="text-xs font-medium text-white/80">Brand Memory Active</p>
                   <p className="text-base sm:text-lg font-display font-semibold text-white mt-0.5">
-                    Actual dishes, real menu prices, zero guesswork.
+                    One brand. Every touchpoint. Always on.
                   </p>
                 </div>
                 <span className="font-mono text-xs tabular-nums text-white/90 shrink-0">
@@ -251,14 +251,14 @@ export function LandingPage({
 
         {/* Product Dashboard Preview */}
         <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-20">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121620] overflow-hidden">
+          <div className="rounded-[2rem] border border-[#ded8c9] dark:border-[#34483a] bg-[#fffdf8] dark:bg-[#19271f] overflow-hidden shadow-[0_24px_70px_rgba(23,42,34,0.09)]">
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
               <div className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Himalaya Table Shibuya · Workspace Preview
               </div>
               <button
                 onClick={onEnterDemo}
-                className="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                className="text-xs font-semibold text-[#173B2E] dark:text-[#C4B181] hover:underline whitespace-nowrap"
               >
                 Open Interactive Workspace
               </button>
@@ -658,7 +658,7 @@ export function LandingPage({
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B0E14] focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B0E14] focus:outline-none focus:ring-2 focus:ring-[#77836B]"
                   />
                 </div>
                 <div>
