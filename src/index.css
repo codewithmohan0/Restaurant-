@@ -57,3 +57,78 @@ button:hover { transform: translateY(-1px); }
 .dark [class*="border-slate-800"], .dark [class*="border-slate-700"] { border-color: #34483a !important; }
 .dark [class*="text-blue-400"], .dark [class*="text-blue-500"] { color: #c4b181 !important; }
 .dark [class*="bg-blue-600"], .dark [class*="bg-blue-700"] { background-color: #315442 !important; }
+
+
+/* Saitama editorial finish: warm paper, botanical ink and restrained metallic accents */
+.saitama-site, .saitama-dashboard {
+  --tw-ring-color: #77836b;
+  background-color: #f6f2e9;
+}
+.saitama-site header, .saitama-dashboard header {
+  border-color: #ded8c9 !important;
+}
+.saitama-site section[id], .saitama-site main > section {
+  scroll-margin-top: 5rem;
+}
+.saitama-site h1 {
+  white-space: pre-line;
+  font-size: clamp(3rem, 6.5vw, 5.7rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+  font-weight: 500;
+  color: #172a22;
+}
+.saitama-site h2, .saitama-dashboard h1, .saitama-dashboard h2 {
+  color: #172a22;
+  font-weight: 500;
+}
+.saitama-site header a:first-child, .saitama-dashboard aside span.font-display {
+  letter-spacing: -.04em;
+  color: #173b2e;
+}
+.saitama-site main > section:first-child {
+  padding-top: clamp(4rem, 8vw, 7.5rem);
+}
+.saitama-site main > section:first-child > div:first-child > div:last-child {
+  border-radius: 2rem;
+  border-color: #ded8c9;
+  box-shadow: 0 28px 80px rgba(23,42,34,.13);
+}
+.saitama-site img {
+  filter: saturate(.88) contrast(1.02);
+}
+.saitama-site button[class*="bg-[#173B2E]"], .saitama-dashboard button[class*="bg-[#173B2E]"] {
+  box-shadow: 0 8px 22px rgba(23,59,46,.18);
+}
+.saitama-site button[class*="bg-[#173B2E]"]:hover, .saitama-dashboard button[class*="bg-[#173B2E]"]:hover {
+  box-shadow: 0 12px 28px rgba(23,59,46,.23);
+}
+.saitama-dashboard aside {
+  box-shadow: 8px 0 36px rgba(23,42,34,.035);
+}
+.saitama-dashboard main {
+  padding-top: 2.25rem;
+}
+.saitama-dashboard main > div, .saitama-dashboard main section {
+  --tw-ring-color: #77836b;
+}
+.saitama-dashboard [class*="rounded-xl"], .saitama-dashboard [class*="rounded-2xl"] {
+  border-radius: 1.1rem;
+}
+.saitama-dashboard button[class*="text-blue-700"], .saitama-dashboard button[class*="text-blue-600"] {
+  color: #173b2e !important;
+}
+.dark .saitama-site, .dark .saitama-dashboard {
+  background-color: #111d17;
+}
+.dark .saitama-site h1, .dark .saitama-site h2, .dark .saitama-dashboard h1, .dark .saitama-dashboard h2 {
+  color: #f4f0e6;
+}
+.dark .saitama-site header a:first-child, .dark .saitama-dashboard aside span.font-display {
+  color: #e4d6b5;
+}
+@media (max-width: 640px) {
+  .saitama-site main > section:first-child { padding-top: 3.25rem; }
+  .saitama-site h1 { font-size: clamp(2.7rem, 12vw, 4.2rem); }
+  .saitama-dashboard main { padding: 1.1rem; }
+}
