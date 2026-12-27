@@ -93,7 +93,7 @@ export function LandingPage({
             href="#top"
             className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            Saitama Designs
+            Saitama Management
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -715,9 +715,9 @@ export function LandingPage({
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1119]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <p className="font-display font-bold text-slate-900 dark:text-white">Saitama Designs</p>
+            <p className="font-display font-bold text-slate-900 dark:text-white">Saitama Management</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              © 2026 Saitama Designs · AI Restaurant Marketing &amp; Automation Platform
+              © 2026 Saitama Management · AI Restaurant Marketing &amp; Automation Platform
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-xs text-slate-600 dark:text-slate-400">
